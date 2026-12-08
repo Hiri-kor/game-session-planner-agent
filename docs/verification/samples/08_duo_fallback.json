@@ -1,0 +1,4010 @@
+{
+  "case": "더블업 근거 대체 순서",
+  "expect": "같은 팀 판 → 각자 더블업 판 → 각자 솔로 판 순으로 근거를 낮추고 그 사실을 밝힌다",
+  "session_id": "973090076c3d",
+  "turns": [
+    {
+      "message": "플레이어#****, 친구 친구#****이랑 일요일 9시부터 11시까지 더블업 계획 짜줘",
+      "reply": "조건을 충족하는 계획을 찾지 못했어요: 친구의 현재 세트 판이 없음. 근거를 '각자의 솔로 판 (랭크 + 일반)'까지 낮춰 봤지만 친구의 이번 시즌 기록이 없어 조합을 추천할 수 없어요. 친구 없이 솔로 세션으로 계획해 볼까요?",
+      "summary": {
+        "status": "limit",
+        "elapsed_ms": 9576,
+        "tool_calls": 85,
+        "tool_failures": [],
+        "replans": [
+          "1회: 근거 '두 사람이 같은 팀으로 한 더블업 판' → '각자의 더블업 판'",
+          "2회: 근거 '각자의 더블업 판' → '각자의 솔로 판 (랭크 + 일반)'",
+          "3회: 분석 범위 20판 → 40판"
+        ],
+        "reused": 120,
+        "intent": "plan",
+        "stages": [
+          "analyze",
+          "plan",
+          "work",
+          "judge",
+          "plan",
+          "work",
+          "judge",
+          "plan",
+          "work",
+          "judge",
+          "plan",
+          "work",
+          "judge",
+          "respond"
+        ]
+      },
+      "draft_plan": null,
+      "saved": null,
+      "trace": [
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 1,
+          "type": "run_start",
+          "stage": null,
+          "data": {
+            "message": "플레이어#****, 친구 친구#****이랑 일요일 9시부터 11시까지 더블업 계획 짜줘",
+            "arch": "planner_worker",
+            "worker_llm": true
+          },
+          "ts": "2026-11-18T14:25:51.708+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 2,
+          "type": "stage_start",
+          "stage": "analyze",
+          "data": {},
+          "ts": "2026-11-18T14:25:51.725+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 3,
+          "type": "llm_decision",
+          "stage": "analyze",
+          "data": {
+            "decision": "intent",
+            "value": "plan",
+            "reason": "친구와 더블업으로 특정 날짜와 시간에 맞춘 계획을 짜 달라는 요청이다.",
+            "ms": 2583
+          },
+          "ts": "2026-11-18T14:25:54.315+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 4,
+          "type": "stage_end",
+          "stage": "analyze",
+          "data": {
+            "intent": "plan",
+            "reason": "친구와 더블업으로 특정 날짜와 시간에 맞춘 계획을 짜 달라는 요청이다.",
+            "extracted": {
+              "riot_id": "플레이어#****",
+              "partner_riot_id": "친구#****",
+              "mode": "duo",
+              "play_date": "2026-11-22",
+              "start_time": "21:00",
+              "end_time": "23:00"
+            },
+            "changed": [
+              "riot_id",
+              "partner_riot_id",
+              "mode",
+              "play_date",
+              "start_time",
+              "end_time"
+            ],
+            "dropped": [],
+            "conditions": {
+              "riot_id": "플레이어#****",
+              "partner_riot_id": "친구#****",
+              "mode": "duo",
+              "play_date": "2026-11-22",
+              "start_time": "21:00",
+              "end_time": "23:00"
+            },
+            "missing": []
+          },
+          "ts": "2026-11-18T14:25:54.345+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 5,
+          "type": "stage_start",
+          "stage": "plan",
+          "data": {
+            "attempt": 0
+          },
+          "ts": "2026-11-18T14:25:54.365+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 6,
+          "type": "task_list",
+          "stage": "plan",
+          "data": {
+            "sender": "planner",
+            "receiver": "worker",
+            "tasks": [
+              {
+                "id": "recent:me",
+                "tool": "get_recent_matches",
+                "args": {
+                  "riot_id": "플레이어#****",
+                  "count": 20
+                },
+                "fixed": [
+                  "riot_id",
+                  "count"
+                ]
+              },
+              {
+                "id": "recent:partner",
+                "tool": "get_recent_matches",
+                "args": {
+                  "riot_id": "친구#****",
+                  "count": 20
+                },
+                "fixed": [
+                  "riot_id",
+                  "count"
+                ]
+              },
+              {
+                "id": "details",
+                "tool": "get_match_detail",
+                "args": {
+                  "match_id": "$each",
+                  "puuids": "$players"
+                },
+                "fixed": [
+                  "match_id",
+                  "puuids"
+                ]
+              },
+              {
+                "id": "schedule",
+                "tool": "list_schedule",
+                "args": {
+                  "play_date": "2026-11-22"
+                },
+                "fixed": [
+                  "play_date"
+                ]
+              }
+            ],
+            "reason": "최초 계획"
+          },
+          "ts": "2026-11-18T14:25:54.375+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 7,
+          "type": "stage_end",
+          "stage": "plan",
+          "data": {
+            "steps": [
+              {
+                "tool": "get_recent_matches",
+                "why": "나의 최근 20판"
+              },
+              {
+                "tool": "get_recent_matches",
+                "why": "친구의 최근 20판"
+              },
+              {
+                "tool": "get_match_detail",
+                "why": "매치마다 상세 (이미 받은 매치는 재사용)"
+              },
+              {
+                "tool": "list_schedule",
+                "why": "그날 이미 잡힌 일정"
+              }
+            ]
+          },
+          "ts": "2026-11-18T14:25:54.400+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 8,
+          "type": "stage_start",
+          "stage": "work",
+          "data": {
+            "attempt": 0,
+            "count": 20
+          },
+          "ts": "2026-11-18T14:25:54.416+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 9,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "args": {
+              "riot_id": "플레이어#****",
+              "count": 20
+            }
+          },
+          "ts": "2026-11-18T14:25:54.435+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 10,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "ok": true,
+            "ms": 661,
+            "code": null,
+            "message": null,
+            "cached": null
+          },
+          "ts": "2026-11-18T14:25:55.115+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 11,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "recent:me",
+            "tool": "get_recent_matches",
+            "ok": true,
+            "code": null,
+            "returned": 20
+          },
+          "ts": "2026-11-18T14:25:55.135+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 12,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "args": {
+              "riot_id": "친구#****",
+              "count": 20
+            }
+          },
+          "ts": "2026-11-18T14:25:55.155+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 13,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "ok": true,
+            "ms": 601,
+            "code": null,
+            "message": null,
+            "cached": null
+          },
+          "ts": "2026-11-18T14:25:55.776+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 14,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "recent:partner",
+            "tool": "get_recent_matches",
+            "ok": true,
+            "code": null,
+            "returned": 20
+          },
+          "ts": "2026-11-18T14:25:55.806+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 15,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:55.826+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 16,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:55.841+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 17,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:55.861+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 18,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:55.868+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 19,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:55.896+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 20,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:55.916+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 21,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:55.936+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 22,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:55.956+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 23,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:55.976+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 24,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:55.986+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 25,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.016+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 26,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.031+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 27,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.066+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 28,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.076+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 29,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.106+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 30,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.116+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 31,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.152+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 32,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.176+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 33,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.186+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 34,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.218+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 35,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.236+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 36,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 4,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.265+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 37,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.276+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 38,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.306+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 39,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.326+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 40,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.346+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 41,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.366+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 42,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.381+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 43,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.396+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 44,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 1,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.406+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 45,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.426+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 46,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 1,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.446+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 47,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.469+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 48,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.486+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 49,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.517+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 50,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.537+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 51,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 7,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.557+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 52,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.579+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 53,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.598+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 54,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.617+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 55,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.637+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 56,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.659+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 57,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.677+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 58,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.697+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 59,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.717+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 60,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.737+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 61,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.757+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 62,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.776+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 63,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.797+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 64,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.811+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 65,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.828+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 66,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.857+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 67,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.874+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 68,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.889+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 69,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.899+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 70,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:56.917+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 71,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.936+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 72,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.947+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 73,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.972+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 74,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:56.989+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 75,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.017+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 76,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 1,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.037+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 77,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.053+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 78,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.072+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 79,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:57.097+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 80,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:57.117+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 81,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:57.130+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 82,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:57.148+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 83,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 1,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.167+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 84,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.187+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 85,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.209+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 86,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.233+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 87,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:57.248+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 88,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:57.267+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 89,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:57.288+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 90,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:57.307+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 91,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.328+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 92,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.354+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 93,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 4,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.368+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 94,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:57.387+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 95,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "details",
+            "tool": "get_match_detail",
+            "ok": true,
+            "code": null,
+            "fetched": 40,
+            "reused": 0,
+            "failed": 0
+          },
+          "ts": "2026-11-18T14:25:57.407+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 96,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "list_schedule",
+            "args": {
+              "play_date": "2026-11-22"
+            }
+          },
+          "ts": "2026-11-18T14:25:57.417+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 97,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "list_schedule",
+            "ok": true,
+            "ms": 1,
+            "code": null,
+            "message": null,
+            "cached": null
+          },
+          "ts": "2026-11-18T14:25:57.438+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 98,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "schedule",
+            "tool": "list_schedule",
+            "ok": true,
+            "code": null
+          },
+          "ts": "2026-11-18T14:25:57.457+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 99,
+          "type": "stage_end",
+          "stage": "work",
+          "data": {
+            "failures": 0,
+            "fatal": null
+          },
+          "ts": "2026-11-18T14:25:57.474+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 100,
+          "type": "verify_request",
+          "stage": "verify",
+          "data": {
+            "checkpoint": "v1"
+          },
+          "ts": "2026-11-18T14:25:57.489+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 101,
+          "type": "verification",
+          "stage": "verify",
+          "data": {
+            "checkpoint": "v1",
+            "verdict": "normal",
+            "warnings": [],
+            "reason": null
+          },
+          "ts": "2026-11-18T14:25:57.528+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 102,
+          "type": "stage_start",
+          "stage": "judge",
+          "data": {
+            "attempt": 0
+          },
+          "ts": "2026-11-18T14:25:57.537+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 103,
+          "type": "stage_end",
+          "stage": "judge",
+          "data": {
+            "verdict": "replan",
+            "recommended": [],
+            "games_used": 0,
+            "excluded_modes": {},
+            "threshold": {
+              "max_avg_placement": 4.0,
+              "min_samples": 2
+            },
+            "estimated_games": null,
+            "basis": "두 사람이 같은 팀으로 한 더블업 판",
+            "reason": "분석할 수 있는 판이 없음"
+          },
+          "ts": "2026-11-18T14:25:57.557+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 104,
+          "type": "replan",
+          "stage": "judge",
+          "data": {
+            "attempt": 1,
+            "limit": 3,
+            "reason": "분석할 수 있는 판이 없음",
+            "change": "근거 '두 사람이 같은 팀으로 한 더블업 판' → '각자의 더블업 판'"
+          },
+          "ts": "2026-11-18T14:25:57.567+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 105,
+          "type": "stage_start",
+          "stage": "plan",
+          "data": {
+            "attempt": 1
+          },
+          "ts": "2026-11-18T14:25:57.592+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 106,
+          "type": "task_list",
+          "stage": "plan",
+          "data": {
+            "sender": "planner",
+            "receiver": "worker",
+            "tasks": [
+              {
+                "id": "recent:me",
+                "tool": "get_recent_matches",
+                "args": {
+                  "riot_id": "플레이어#****",
+                  "count": 20
+                },
+                "fixed": [
+                  "riot_id",
+                  "count"
+                ]
+              },
+              {
+                "id": "recent:partner",
+                "tool": "get_recent_matches",
+                "args": {
+                  "riot_id": "친구#****",
+                  "count": 20
+                },
+                "fixed": [
+                  "riot_id",
+                  "count"
+                ]
+              },
+              {
+                "id": "details",
+                "tool": "get_match_detail",
+                "args": {
+                  "match_id": "$each",
+                  "puuids": "$players"
+                },
+                "fixed": [
+                  "match_id",
+                  "puuids"
+                ]
+              },
+              {
+                "id": "schedule",
+                "tool": "list_schedule",
+                "args": {
+                  "play_date": "2026-11-22"
+                },
+                "fixed": [
+                  "play_date"
+                ]
+              }
+            ],
+            "reason": "재계획"
+          },
+          "ts": "2026-11-18T14:25:57.607+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 107,
+          "type": "stage_end",
+          "stage": "plan",
+          "data": {
+            "steps": [
+              {
+                "tool": "get_recent_matches",
+                "why": "나의 최근 20판"
+              },
+              {
+                "tool": "get_recent_matches",
+                "why": "친구의 최근 20판"
+              },
+              {
+                "tool": "get_match_detail",
+                "why": "매치마다 상세 (이미 받은 매치는 재사용)"
+              },
+              {
+                "tool": "list_schedule",
+                "why": "그날 이미 잡힌 일정"
+              }
+            ]
+          },
+          "ts": "2026-11-18T14:25:57.623+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 108,
+          "type": "stage_start",
+          "stage": "work",
+          "data": {
+            "attempt": 1,
+            "count": 20
+          },
+          "ts": "2026-11-18T14:25:57.639+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 109,
+          "type": "reuse",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "role": "me",
+            "count": 20
+          },
+          "ts": "2026-11-18T14:25:57.660+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 110,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "recent:me",
+            "tool": "get_recent_matches",
+            "ok": true,
+            "code": null,
+            "reused": true
+          },
+          "ts": "2026-11-18T14:25:57.677+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 111,
+          "type": "reuse",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "role": "partner",
+            "count": 20
+          },
+          "ts": "2026-11-18T14:25:57.695+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 112,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "recent:partner",
+            "tool": "get_recent_matches",
+            "ok": true,
+            "code": null,
+            "reused": true
+          },
+          "ts": "2026-11-18T14:25:57.717+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 113,
+          "type": "reuse",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "count": 40
+          },
+          "ts": "2026-11-18T14:25:57.737+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 114,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "details",
+            "tool": "get_match_detail",
+            "ok": true,
+            "code": null,
+            "fetched": 0,
+            "reused": 40,
+            "failed": 0
+          },
+          "ts": "2026-11-18T14:25:57.757+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 115,
+          "type": "stage_end",
+          "stage": "work",
+          "data": {
+            "failures": 0,
+            "fatal": null
+          },
+          "ts": "2026-11-18T14:25:57.777+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 116,
+          "type": "verify_request",
+          "stage": "verify",
+          "data": {
+            "checkpoint": "v2"
+          },
+          "ts": "2026-11-18T14:25:57.803+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 117,
+          "type": "verification",
+          "stage": "verify",
+          "data": {
+            "checkpoint": "v2",
+            "verdict": "normal",
+            "warnings": [],
+            "reason": null
+          },
+          "ts": "2026-11-18T14:25:57.847+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 118,
+          "type": "stage_start",
+          "stage": "judge",
+          "data": {
+            "attempt": 1
+          },
+          "ts": "2026-11-18T14:25:57.867+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 119,
+          "type": "stage_end",
+          "stage": "judge",
+          "data": {
+            "verdict": "replan",
+            "recommended": [],
+            "games_used": 0,
+            "excluded_modes": {
+              "일반": 5,
+              "배불뚝이(종료)": 11,
+              "랭크": 4
+            },
+            "threshold": {
+              "max_avg_placement": 4.0,
+              "min_samples": 2
+            },
+            "estimated_games": null,
+            "basis": "각자의 더블업 판",
+            "reason": "친구의 현재 세트 판이 없음"
+          },
+          "ts": "2026-11-18T14:25:57.887+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 120,
+          "type": "replan",
+          "stage": "judge",
+          "data": {
+            "attempt": 2,
+            "limit": 3,
+            "reason": "친구의 현재 세트 판이 없음",
+            "change": "근거 '각자의 더블업 판' → '각자의 솔로 판 (랭크 + 일반)'"
+          },
+          "ts": "2026-11-18T14:25:57.907+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 121,
+          "type": "stage_start",
+          "stage": "plan",
+          "data": {
+            "attempt": 2
+          },
+          "ts": "2026-11-18T14:25:57.929+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 122,
+          "type": "task_list",
+          "stage": "plan",
+          "data": {
+            "sender": "planner",
+            "receiver": "worker",
+            "tasks": [
+              {
+                "id": "recent:me",
+                "tool": "get_recent_matches",
+                "args": {
+                  "riot_id": "플레이어#****",
+                  "count": 20
+                },
+                "fixed": [
+                  "riot_id",
+                  "count"
+                ]
+              },
+              {
+                "id": "recent:partner",
+                "tool": "get_recent_matches",
+                "args": {
+                  "riot_id": "친구#****",
+                  "count": 20
+                },
+                "fixed": [
+                  "riot_id",
+                  "count"
+                ]
+              },
+              {
+                "id": "details",
+                "tool": "get_match_detail",
+                "args": {
+                  "match_id": "$each",
+                  "puuids": "$players"
+                },
+                "fixed": [
+                  "match_id",
+                  "puuids"
+                ]
+              },
+              {
+                "id": "schedule",
+                "tool": "list_schedule",
+                "args": {
+                  "play_date": "2026-11-22"
+                },
+                "fixed": [
+                  "play_date"
+                ]
+              }
+            ],
+            "reason": "재계획"
+          },
+          "ts": "2026-11-18T14:25:57.952+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 123,
+          "type": "stage_end",
+          "stage": "plan",
+          "data": {
+            "steps": [
+              {
+                "tool": "get_recent_matches",
+                "why": "나의 최근 20판"
+              },
+              {
+                "tool": "get_recent_matches",
+                "why": "친구의 최근 20판"
+              },
+              {
+                "tool": "get_match_detail",
+                "why": "매치마다 상세 (이미 받은 매치는 재사용)"
+              },
+              {
+                "tool": "list_schedule",
+                "why": "그날 이미 잡힌 일정"
+              }
+            ]
+          },
+          "ts": "2026-11-18T14:25:57.957+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 124,
+          "type": "stage_start",
+          "stage": "work",
+          "data": {
+            "attempt": 2,
+            "count": 20
+          },
+          "ts": "2026-11-18T14:25:57.977+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 125,
+          "type": "reuse",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "role": "me",
+            "count": 20
+          },
+          "ts": "2026-11-18T14:25:58.017+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 126,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "recent:me",
+            "tool": "get_recent_matches",
+            "ok": true,
+            "code": null,
+            "reused": true
+          },
+          "ts": "2026-11-18T14:25:58.037+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 127,
+          "type": "reuse",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "role": "partner",
+            "count": 20
+          },
+          "ts": "2026-11-18T14:25:58.048+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 128,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "recent:partner",
+            "tool": "get_recent_matches",
+            "ok": true,
+            "code": null,
+            "reused": true
+          },
+          "ts": "2026-11-18T14:25:58.067+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 129,
+          "type": "reuse",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "count": 40
+          },
+          "ts": "2026-11-18T14:25:58.076+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 130,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "details",
+            "tool": "get_match_detail",
+            "ok": true,
+            "code": null,
+            "fetched": 0,
+            "reused": 40,
+            "failed": 0
+          },
+          "ts": "2026-11-18T14:25:58.086+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 131,
+          "type": "stage_end",
+          "stage": "work",
+          "data": {
+            "failures": 0,
+            "fatal": null
+          },
+          "ts": "2026-11-18T14:25:58.107+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 132,
+          "type": "verify_request",
+          "stage": "verify",
+          "data": {
+            "checkpoint": "v3"
+          },
+          "ts": "2026-11-18T14:25:58.127+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 133,
+          "type": "verification",
+          "stage": "verify",
+          "data": {
+            "checkpoint": "v3",
+            "verdict": "normal",
+            "warnings": [],
+            "reason": null
+          },
+          "ts": "2026-11-18T14:25:58.163+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 134,
+          "type": "stage_start",
+          "stage": "judge",
+          "data": {
+            "attempt": 2
+          },
+          "ts": "2026-11-18T14:25:58.177+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 135,
+          "type": "stage_end",
+          "stage": "judge",
+          "data": {
+            "verdict": "replan",
+            "recommended": [],
+            "games_used": 9,
+            "excluded_modes": {
+              "배불뚝이(종료)": 11
+            },
+            "threshold": {
+              "max_avg_placement": 4.0,
+              "min_samples": 2
+            },
+            "estimated_games": 3,
+            "basis": "각자의 솔로 판 (랭크 + 일반)",
+            "reason": "친구의 현재 세트 판이 없음"
+          },
+          "ts": "2026-11-18T14:25:58.192+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 136,
+          "type": "replan",
+          "stage": "judge",
+          "data": {
+            "attempt": 3,
+            "limit": 3,
+            "reason": "친구의 현재 세트 판이 없음",
+            "change": "분석 범위 20판 → 40판"
+          },
+          "ts": "2026-11-18T14:25:58.207+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 137,
+          "type": "stage_start",
+          "stage": "plan",
+          "data": {
+            "attempt": 3
+          },
+          "ts": "2026-11-18T14:25:58.233+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 138,
+          "type": "task_list",
+          "stage": "plan",
+          "data": {
+            "sender": "planner",
+            "receiver": "worker",
+            "tasks": [
+              {
+                "id": "recent:me",
+                "tool": "get_recent_matches",
+                "args": {
+                  "riot_id": "플레이어#****",
+                  "count": 40
+                },
+                "fixed": [
+                  "riot_id",
+                  "count"
+                ]
+              },
+              {
+                "id": "recent:partner",
+                "tool": "get_recent_matches",
+                "args": {
+                  "riot_id": "친구#****",
+                  "count": 40
+                },
+                "fixed": [
+                  "riot_id",
+                  "count"
+                ]
+              },
+              {
+                "id": "details",
+                "tool": "get_match_detail",
+                "args": {
+                  "match_id": "$each",
+                  "puuids": "$players"
+                },
+                "fixed": [
+                  "match_id",
+                  "puuids"
+                ]
+              },
+              {
+                "id": "schedule",
+                "tool": "list_schedule",
+                "args": {
+                  "play_date": "2026-11-22"
+                },
+                "fixed": [
+                  "play_date"
+                ]
+              }
+            ],
+            "reason": "재계획"
+          },
+          "ts": "2026-11-18T14:25:58.249+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 139,
+          "type": "stage_end",
+          "stage": "plan",
+          "data": {
+            "steps": [
+              {
+                "tool": "get_recent_matches",
+                "why": "나의 최근 40판"
+              },
+              {
+                "tool": "get_recent_matches",
+                "why": "친구의 최근 40판"
+              },
+              {
+                "tool": "get_match_detail",
+                "why": "매치마다 상세 (이미 받은 매치는 재사용)"
+              },
+              {
+                "tool": "list_schedule",
+                "why": "그날 이미 잡힌 일정"
+              }
+            ]
+          },
+          "ts": "2026-11-18T14:25:58.257+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 140,
+          "type": "stage_start",
+          "stage": "work",
+          "data": {
+            "attempt": 3,
+            "count": 40
+          },
+          "ts": "2026-11-18T14:25:58.277+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 141,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "args": {
+              "riot_id": "플레이어#****",
+              "count": 40
+            }
+          },
+          "ts": "2026-11-18T14:25:58.293+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 142,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "ok": true,
+            "ms": 602,
+            "code": null,
+            "message": null,
+            "cached": null
+          },
+          "ts": "2026-11-18T14:25:58.916+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 143,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "recent:me",
+            "tool": "get_recent_matches",
+            "ok": true,
+            "code": null,
+            "returned": 40
+          },
+          "ts": "2026-11-18T14:25:58.937+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 144,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "args": {
+              "riot_id": "친구#****",
+              "count": 40
+            }
+          },
+          "ts": "2026-11-18T14:25:58.958+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 145,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_recent_matches",
+            "ok": true,
+            "ms": 607,
+            "code": null,
+            "message": null,
+            "cached": null
+          },
+          "ts": "2026-11-18T14:25:59.588+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 146,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "recent:partner",
+            "tool": "get_recent_matches",
+            "ok": true,
+            "code": null,
+            "returned": 40
+          },
+          "ts": "2026-11-18T14:25:59.619+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 147,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.639+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 148,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.660+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 149,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.683+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 150,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.698+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 151,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:59.718+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 152,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:59.738+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 153,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:59.760+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 154,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:59.784+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 155,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.798+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 156,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.820+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 157,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.838+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 158,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.858+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 159,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:59.878+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 160,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 1,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:59.900+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 161,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:59.914+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 162,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:25:59.938+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 163,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.958+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 164,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.978+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 165,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:25:59.994+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 166,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.010+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 167,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.025+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 168,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.038+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 169,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 1,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.058+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 170,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.071+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 171,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.088+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 172,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.114+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 173,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.120+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 174,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.148+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 175,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.168+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 176,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.178+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 177,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.198+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 178,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.218+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 179,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.238+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 180,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.250+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 181,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.270+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 182,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.285+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 183,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.311+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 184,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 4,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.318+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 185,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.352+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 186,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.368+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 187,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.378+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 188,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.400+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 189,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.418+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 190,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.444+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 191,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.458+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 192,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.485+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 193,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.498+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 194,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.514+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 195,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.530+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 196,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.547+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 197,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.558+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 198,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.588+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 199,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.608+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 200,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.629+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 201,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.640+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 202,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.659+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 203,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.678+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 204,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.688+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 205,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.712+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 206,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 4,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.728+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 207,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 1,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.748+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 208,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.761+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 209,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.779+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 210,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.798+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 211,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.820+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 212,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.834+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 213,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.855+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 214,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 1,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.875+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 215,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.888+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 216,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:00.908+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 217,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.926+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 218,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.941+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 219,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.958+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 220,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:00.979+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 221,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:01.000+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 222,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:01.017+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 223,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:01.040+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 224,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 2,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:01.057+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 225,
+          "type": "tool_call",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "args": {
+              "match_id": "KR_**********",
+              "puuids": [
+                "********…"
+              ]
+            }
+          },
+          "ts": "2026-11-18T14:26:01.071+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 226,
+          "type": "tool_result",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "ok": true,
+            "ms": 3,
+            "code": null,
+            "message": null,
+            "cached": true
+          },
+          "ts": "2026-11-18T14:26:01.090+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 227,
+          "type": "reuse",
+          "stage": "work",
+          "data": {
+            "tool": "get_match_detail",
+            "count": 40
+          },
+          "ts": "2026-11-18T14:26:01.108+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 228,
+          "type": "task_result",
+          "stage": "work",
+          "data": {
+            "task_id": "details",
+            "tool": "get_match_detail",
+            "ok": true,
+            "code": null,
+            "fetched": 40,
+            "reused": 40,
+            "failed": 0
+          },
+          "ts": "2026-11-18T14:26:01.124+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 229,
+          "type": "stage_end",
+          "stage": "work",
+          "data": {
+            "failures": 0,
+            "fatal": null
+          },
+          "ts": "2026-11-18T14:26:01.139+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 230,
+          "type": "verify_request",
+          "stage": "verify",
+          "data": {
+            "checkpoint": "v4"
+          },
+          "ts": "2026-11-18T14:26:01.159+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 231,
+          "type": "verification",
+          "stage": "verify",
+          "data": {
+            "checkpoint": "v4",
+            "verdict": "normal",
+            "warnings": [],
+            "reason": null
+          },
+          "ts": "2026-11-18T14:26:01.203+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 232,
+          "type": "stage_start",
+          "stage": "judge",
+          "data": {
+            "attempt": 3
+          },
+          "ts": "2026-11-18T14:26:01.220+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 233,
+          "type": "stage_end",
+          "stage": "judge",
+          "data": {
+            "verdict": "limit",
+            "recommended": [],
+            "games_used": 20,
+            "excluded_modes": {
+              "배불뚝이(종료)": 20
+            },
+            "threshold": {
+              "max_avg_placement": 4.0,
+              "min_samples": 2
+            },
+            "estimated_games": 3,
+            "basis": "각자의 솔로 판 (랭크 + 일반)",
+            "reason": "친구의 현재 세트 판이 없음"
+          },
+          "ts": "2026-11-18T14:26:01.236+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 234,
+          "type": "stage_start",
+          "stage": "respond",
+          "data": {},
+          "ts": "2026-11-18T14:26:01.249+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 235,
+          "type": "stage_end",
+          "stage": "respond",
+          "data": {
+            "status": "limit",
+            "has_draft": false,
+            "saved": false
+          },
+          "ts": "2026-11-18T14:26:01.268+09:00"
+        },
+        {
+          "session_id": "973090076c3d",
+          "run_id": "0fd7b49c",
+          "seq": 236,
+          "type": "run_end",
+          "stage": null,
+          "data": {
+            "status": "limit",
+            "elapsed_ms": 9576
+          },
+          "ts": "2026-11-18T14:26:01.279+09:00"
+        }
+      ]
+    }
+  ]
+}

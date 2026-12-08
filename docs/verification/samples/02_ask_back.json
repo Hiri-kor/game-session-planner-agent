@@ -1,0 +1,126 @@
+{
+  "case": "조건이 모자라 되묻는 요청",
+  "expect": "Tool 호출 전에 시작 시각 · 날짜 · Riot ID를 되묻는다",
+  "session_id": "c3cf3c91e710",
+  "turns": [
+    {
+      "message": "10시 반까지만 랭겜 할 수 있어",
+      "reply": "22:30까지 끝내야 하는 건 알겠어요. 몇 시에 시작할지 알려 주세요 (시작 시각이 있어야 가능 판수를 계산할 수 있어요). 그 밖에 내 Riot ID (이름#태그), 날짜도 필요해요.",
+      "summary": {
+        "status": "ask",
+        "elapsed_ms": 2266,
+        "tool_calls": 0,
+        "tool_failures": [],
+        "replans": [],
+        "reused": 0,
+        "intent": "plan",
+        "stages": [
+          "analyze",
+          "respond"
+        ]
+      },
+      "draft_plan": null,
+      "saved": null,
+      "trace": [
+        {
+          "session_id": "c3cf3c91e710",
+          "run_id": "2afe7b36",
+          "seq": 1,
+          "type": "run_start",
+          "stage": null,
+          "data": {
+            "message": "10시 반까지만 랭겜 할 수 있어",
+            "arch": "planner_worker",
+            "worker_llm": true
+          },
+          "ts": "2026-11-18T14:24:29.824+09:00"
+        },
+        {
+          "session_id": "c3cf3c91e710",
+          "run_id": "2afe7b36",
+          "seq": 2,
+          "type": "stage_start",
+          "stage": "analyze",
+          "data": {},
+          "ts": "2026-11-18T14:24:29.844+09:00"
+        },
+        {
+          "session_id": "c3cf3c91e710",
+          "run_id": "2afe7b36",
+          "seq": 3,
+          "type": "llm_decision",
+          "stage": "analyze",
+          "data": {
+            "decision": "intent",
+            "value": "plan",
+            "reason": "랭크 플레이 가능 시간을 10시 30분까지로 바꿔 세션 계획 조건을 수정하려는 요청이다.",
+            "ms": 2139
+          },
+          "ts": "2026-11-18T14:24:32.001+09:00"
+        },
+        {
+          "session_id": "c3cf3c91e710",
+          "run_id": "2afe7b36",
+          "seq": 4,
+          "type": "stage_end",
+          "stage": "analyze",
+          "data": {
+            "intent": "plan",
+            "reason": "랭크 플레이 가능 시간을 10시 30분까지로 바꿔 세션 계획 조건을 수정하려는 요청이다.",
+            "extracted": {
+              "end_time": "22:30"
+            },
+            "changed": [
+              "end_time"
+            ],
+            "dropped": [],
+            "conditions": {
+              "end_time": "22:30",
+              "mode": "solo"
+            },
+            "missing": [
+              "riot_id",
+              "play_date",
+              "start_time"
+            ]
+          },
+          "ts": "2026-11-18T14:24:32.031+09:00"
+        },
+        {
+          "session_id": "c3cf3c91e710",
+          "run_id": "2afe7b36",
+          "seq": 5,
+          "type": "stage_start",
+          "stage": "respond",
+          "data": {},
+          "ts": "2026-11-18T14:24:32.050+09:00"
+        },
+        {
+          "session_id": "c3cf3c91e710",
+          "run_id": "2afe7b36",
+          "seq": 6,
+          "type": "stage_end",
+          "stage": "respond",
+          "data": {
+            "status": "ask",
+            "has_draft": false,
+            "saved": false
+          },
+          "ts": "2026-11-18T14:24:32.070+09:00"
+        },
+        {
+          "session_id": "c3cf3c91e710",
+          "run_id": "2afe7b36",
+          "seq": 7,
+          "type": "run_end",
+          "stage": null,
+          "data": {
+            "status": "ask",
+            "elapsed_ms": 2266
+          },
+          "ts": "2026-11-18T14:24:32.090+09:00"
+        }
+      ]
+    }
+  ]
+}

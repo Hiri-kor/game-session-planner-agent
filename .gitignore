@@ -1,0 +1,35 @@
+# 환경변수 (API 키) — 절대 커밋하지 않는다 (NF3001)
+.env
+.env.*
+!.env.example
+
+# 대외비 교육 자료 (원본 명세서 PDF와 그 요약본, 실습 배포본)
+docs/reference/
+2일차_Tool_에이전트/
+
+# API 확인 스크립트가 저장한 실제 응답 (Riot ID 등 개인 정보 포함)
+scripts/samples/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 로컬 데이터 — SQLite, Chroma 색인, Google OAuth 토큰
+backend/data/
+*.db
+*.sqlite3
+credentials.json
+token.json
+
+# 에디터 / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 촬영용 임시 페이지 (scripts/take_screenshots.py가 만들고 지움)
+frontend/_shot.html
+frontend/_w.html

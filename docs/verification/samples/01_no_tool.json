@@ -1,0 +1,128 @@
+{
+  "case": "Tool이 필요 없는 요청",
+  "expect": "Tool 호출 0회, 계획 단계 생략, 사용법 안내",
+  "session_id": "038f4c311eae",
+  "turns": [
+    {
+      "message": "안녕! 뭐 할 수 있어?",
+      "reply": "안녕하세요, 솔로 기준으로 TFT 랭크 세션 계획을 도와드릴 수 있어요. Riot ID와 날짜, 시간을 주시면 최근 전적 보고 세션 계획을 짜고, 목표 티어가 있으면 판당 필요한 LP까지 계산해드릴게요.  \n최근 판 분석, 문제점 코칭, 패치 내용 확인, 계획 저장이나 캘린더 등록도 가능해요. 예를 들면 “내 최근 판 어땠어?” 또는 “토요일 8시부터 10시 반까지 계획 짜줘”처럼 말씀해 주세요.",
+      "summary": {
+        "status": "ok",
+        "elapsed_ms": 5758,
+        "tool_calls": 0,
+        "tool_failures": [],
+        "replans": [],
+        "reused": 0,
+        "intent": "smalltalk",
+        "stages": [
+          "analyze",
+          "respond"
+        ]
+      },
+      "draft_plan": null,
+      "saved": null,
+      "trace": [
+        {
+          "session_id": "038f4c311eae",
+          "run_id": "9c7249de",
+          "seq": 1,
+          "type": "run_start",
+          "stage": null,
+          "data": {
+            "message": "안녕! 뭐 할 수 있어?",
+            "arch": "planner_worker",
+            "worker_llm": true
+          },
+          "ts": "2026-11-18T14:24:24.030+09:00"
+        },
+        {
+          "session_id": "038f4c311eae",
+          "run_id": "9c7249de",
+          "seq": 2,
+          "type": "stage_start",
+          "stage": "analyze",
+          "data": {},
+          "ts": "2026-11-18T14:24:24.055+09:00"
+        },
+        {
+          "session_id": "038f4c311eae",
+          "run_id": "9c7249de",
+          "seq": 3,
+          "type": "llm_decision",
+          "stage": "analyze",
+          "data": {
+            "decision": "intent",
+            "value": "smalltalk",
+            "reason": "사용자가 인사하며 서비스가 무엇을 할 수 있는지 물어보는 일반적인 소개 요청이다.",
+            "ms": 3117
+          },
+          "ts": "2026-11-18T14:24:27.193+09:00"
+        },
+        {
+          "session_id": "038f4c311eae",
+          "run_id": "9c7249de",
+          "seq": 4,
+          "type": "stage_end",
+          "stage": "analyze",
+          "data": {
+            "intent": "smalltalk",
+            "reason": "사용자가 인사하며 서비스가 무엇을 할 수 있는지 물어보는 일반적인 소개 요청이다.",
+            "extracted": {},
+            "changed": [],
+            "dropped": [],
+            "conditions": {
+              "mode": "solo"
+            },
+            "missing": []
+          },
+          "ts": "2026-11-18T14:24:27.218+09:00"
+        },
+        {
+          "session_id": "038f4c311eae",
+          "run_id": "9c7249de",
+          "seq": 5,
+          "type": "stage_start",
+          "stage": "respond",
+          "data": {},
+          "ts": "2026-11-18T14:24:27.238+09:00"
+        },
+        {
+          "session_id": "038f4c311eae",
+          "run_id": "9c7249de",
+          "seq": 6,
+          "type": "llm_call",
+          "stage": "respond",
+          "data": {
+            "purpose": "smalltalk"
+          },
+          "ts": "2026-11-18T14:24:29.728+09:00"
+        },
+        {
+          "session_id": "038f4c311eae",
+          "run_id": "9c7249de",
+          "seq": 7,
+          "type": "stage_end",
+          "stage": "respond",
+          "data": {
+            "status": "ok",
+            "has_draft": false,
+            "saved": false
+          },
+          "ts": "2026-11-18T14:24:29.759+09:00"
+        },
+        {
+          "session_id": "038f4c311eae",
+          "run_id": "9c7249de",
+          "seq": 8,
+          "type": "run_end",
+          "stage": null,
+          "data": {
+            "status": "ok",
+            "elapsed_ms": 5758
+          },
+          "ts": "2026-11-18T14:24:29.782+09:00"
+        }
+      ]
+    }
+  ]
+}

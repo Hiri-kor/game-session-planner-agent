@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- TFT 세션 플래너 화면 (F3018, F3019)
+     서버: cd backend  && uvicorn app.main:app --reload     (터미널 1)
+     화면: cd frontend && python -m http.server 5500        (터미널 2)  →  http://localhost:5500
+     이미지: Riot Data Dragon (비상업 팬 프로젝트 — 하단 고지문) -->
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TFT 세션 플래너</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="banner" id="banner-art">
+      <div class="banner-inner">
+        <div class="brand">
+          <span class="brand-hex" aria-hidden="true"></span>
+          <div>
+            <h1>TFT 세션 플래너</h1>
+            <p>내 전적으로 오늘의 랭크 세션을 짭니다</p>
+          </div>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="화면">
+          <button class="tab active" data-tab="chat" role="tab" aria-selected="true">작전 회의</button>
+          <button class="tab" data-tab="plans" role="tab" aria-selected="false">세션 계획</button>
+          <button class="tab" data-tab="logs" role="tab" aria-selected="false">실행 기록</button>
+        </nav>
+        <span id="server-status" class="server-status" role="status">서버 확인 중</span>
+      </div>
+    </header>
+
+    <div id="notice-bar" class="notice-bar hidden" role="alert"></div>
+
+    <!-- 작전 회의 -->
+    <main id="tab-chat" class="panel active">
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="intro" id="intro">
+          <div class="shop" id="shop" aria-hidden="true"></div>
+          <h2>오늘 몇 시부터 몇 시까지 하나요?</h2>
+          <p>Riot ID와 시간을 알려 주면 최근 판을 보고 덱과 판수를 정해 드려요. 목표 티어를 말하면 판당 필요한 LP도 계산해요.</p>
+          <div class="examples">
+            <button class="example">내 Riot ID는 이름#태그. 토요일 8시부터 10시 반까지 랭겜 계획 짜줘. 목표는 플래티넘</button>
+            <button class="example">친구 친구#KR1이랑 일요일 9시부터 11시까지 더블업 계획 짜줘</button>
+            <button class="example">이번 패치에서 재조합기 바뀐 거 알려줘</button>
+            <button class="example">내 지금 티어 뭐야?</button>
+          </div>
+        </div>
+      </section>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="chat-input">메시지</label>
+        <input id="chat-input" type="text" placeholder="예: 토요일 8시부터 10시 반까지 랭겜 계획 짜줘" autocomplete="off" maxlength="1000" required />
+        <button id="send-btn" class="btn-gold" type="submit">보내기</button>
+        <button id="new-session" type="button" class="ghost" title="대화 맥락을 비우고 새로 시작">새 대화</button>
+      </form>
+    </main>
+
+    <!-- 세션 계획 -->
+    <main id="tab-plans" class="panel">
+      <div class="panel-head">
+        <h2>저장한 세션</h2>
+        <button id="reload-plans" class="ghost">새로고침</button>
+      </div>
+      <div id="plan-notice" class="toast hidden" role="status"></div>
+      <div id="plans" class="plan-list"></div>
+    </main>
+
+    <!-- 실행 기록 -->
+    <main id="tab-logs" class="panel">
+      <div class="panel-head">
+        <h2>실행 기록</h2>
+        <p class="panel-sub">요청마다 Agent가 거친 단계와 Tool 호출이 남습니다. 기록은 고칠 수 없고 지울 수만 있어요.</p>
+        <button id="reload-logs" class="ghost">새로고침</button>
+      </div>
+      <div class="logs-layout">
+        <div id="log-sessions" class="log-sessions"></div>
+        <div id="log-detail" class="log-detail"><p class="muted">왼쪽에서 대화를 고르세요.</p></div>
+      </div>
+    </main>
+
+    <footer class="legal">
+      TFT 세션 플래너는 Riot Games의 보증을 받지 않았으며 Riot Games 또는 Riot Games 자산의 제작 · 관리에 공식적으로 관여한
+      누구의 견해나 의견도 반영하지 않습니다. 전략적 팀 전투와 Riot Games는 Riot Games, Inc.의 상표 또는 등록 상표입니다.
+      게임 이미지는 Riot Data Dragon에서 불러옵니다. 비상업 학습 프로젝트입니다.
+      <span lang="en">TFT 세션 플래너 isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone
+      officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are
+      trademarks or registered trademarks of Riot Games, Inc.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
